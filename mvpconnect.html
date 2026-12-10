@@ -665,7 +665,7 @@
 								</article>	
 								<article class="style3" data-title="Rumour Me This">
 									<span class="image">
-										<img src="images/pic11.jpg" alt="" />
+										<img src="images/mvpconnect.png" alt="" />
 									</span>
 									<a>
 										<h2>🧠 Dementia & Memory Care</h2>
@@ -1298,6 +1298,58 @@
 			  lightbox.addEventListener("click", () => {
 				lightbox.classList.remove("show");
 			  });
+			</script>
+
+			<script>
+			// === TILE INTERACTION ===
+
+			document.querySelectorAll('.tiles article').forEach(tile => {
+
+			  tile.addEventListener('mousemove', (e) => {
+				const rect = tile.getBoundingClientRect();
+				const x = e.clientX - rect.left;
+				const y = e.clientY - rect.top;
+
+				const centerX = rect.width / 2;
+				const centerY = rect.height / 2;
+
+				const rotateX = -(y - centerY) / 12;
+				const rotateY = (x - centerX) / 12;
+
+				tile.style.transform = `
+				  perspective(800px)
+				  rotateX(${rotateX}deg)
+				  rotateY(${rotateY}deg)
+				  scale(1.03)
+				`;
+			  });
+
+			  tile.addEventListener('mouseleave', () => {
+				tile.style.transform = `
+				  perspective(800px)
+				  rotateX(0deg)
+				  rotateY(0deg)
+				  scale(1)
+				`;
+			  });
+
+			  // Ripple click effect
+			  tile.addEventListener('click', (e) => {
+				const rect = tile.getBoundingClientRect();
+				const ripple = tile;
+
+				const x = e.clientX - rect.left;
+				const y = e.clientY - rect.top;
+
+				ripple.style.setProperty('--ripple-x', `${x}px`);
+				ripple.style.setProperty('--ripple-y', `${y}px`);
+
+				ripple.classList.remove('ripple');
+				void ripple.offsetWidth; // restart animation
+				ripple.classList.add('ripple');
+			  });
+
+			});
 			</script>
 
 			<script>
