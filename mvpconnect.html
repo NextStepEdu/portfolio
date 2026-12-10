@@ -600,11 +600,11 @@
 										<img src="images/rumourmethis.png" alt="" />
 									</span>
 									<a>
-										<h2></h2>
+										<h2>🧠 Dementia & Memory Care</h2>
 										<p></p>
 									</a>
 									<div class="tile-info" hidden>
-										You're not the hero. You're the rumour! Whisper a claim to one villager and watch it spread through the town. Stir up envy, jealousy and feuds, and reach your goals before your whispers run out. Play through a collection of towns, each with its own chapters and surprises.
+										Create personalised memory books with familiar faces, voices and places to encourage recognition and conversation.
 									</div>
 								</article>							
 							</section>
@@ -1142,6 +1142,32 @@
 				lightbox.classList.remove("show");
 			  });
 			</script>
+
+			<script>
+			  const popup = document.getElementById("infoPopup");
+			  const popupTitle = document.getElementById("infoPopupTitle");
+			  const popupText = document.getElementById("infoPopupText");
+
+			  document.querySelectorAll(".tiles article").forEach(tile => {
+				const info = tile.querySelector(".tile-info");
+				if (!info) return;
+
+				tile.setAttribute("data-has-info", "");
+
+				tile.addEventListener("click", () => {
+				  const h2 = tile.querySelector("h2");
+				  popupTitle.textContent = (h2 && h2.textContent.trim()) || tile.dataset.title || "";
+				  popupText.textContent = info.textContent.trim();
+				  popup.classList.add("show");
+				});
+			  });
+
+			  function closePopup() { popup.classList.remove("show"); }
+
+			  document.getElementById("infoPopupClose").addEventListener("click", closePopup);
+			  popup.addEventListener("click", e => { if (e.target === popup) closePopup(); });
+			  document.addEventListener("keydown", e => { if (e.key === "Escape") closePopup(); });
+			</script>	
 
 	</body>
 
