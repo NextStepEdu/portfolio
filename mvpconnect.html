@@ -576,55 +576,55 @@
 	  height: auto;
 	}	
 	
-	.mvp-orb {
-		position: fixed; right: 18px; bottom: 18px;
-		width: 96px; height: 96px; z-index: 900;
-		display: block; cursor: pointer;
-		-webkit-tap-highlight-color: transparent;
-	  }
-	  .mvp-orb__face {
-		position: absolute; inset: 0; overflow: hidden;
-		border-radius: 22%;
-		background: #e9eaec;
-		box-shadow: 0 6px 20px rgba(0,0,0,.35);
-		isolation: isolate;
-	  }
-	  /* soft colour wash behind the circles */
-	  .mvp-orb__wash { position: absolute; inset: -20%; filter: blur(14px); }
-	  .mvp-orb__wash i {
-		position: absolute; width: 55%; height: 55%; border-radius: 50%;
-		opacity: .55; animation: mvpDrift 14s ease-in-out infinite alternate;
-	  }
-	  .mvp-orb__wash i:nth-child(1) { background: #e8a0a0; left: 5%;  top: 30%; }
-	  .mvp-orb__wash i:nth-child(2) { background: #f0d890; left: 10%; top: 60%; animation-delay: -5s; }
-	  .mvp-orb__wash i:nth-child(3) { background: #a8c8e0; left: 60%; top: 55%; animation-delay: -9s; }
-	  .mvp-orb__wash i:nth-child(4) { background: #f0b898; left: 45%; top: 5%;  animation-delay: -3s; }
-	  @keyframes mvpDrift { to { transform: translate(18%, -14%) scale(1.15); } }
+  .mvp-orb {
+    position: fixed; right: 18px; bottom: 18px;
+    width: 96px; height: 96px; z-index: 900;
+    display: block; cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mvp-orb__face {
+    position: absolute; inset: 0; overflow: hidden;
+    border-radius: 22%;
+    background: #e9eaec;
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
+    isolation: isolate;
+  }
+  /* soft colour wash behind the circles */
+  .mvp-orb__wash { position: absolute; inset: -20%; filter: blur(14px); }
+  .mvp-orb__wash i {
+    position: absolute; width: 55%; height: 55%; border-radius: 50%;
+    opacity: .55; animation: mvpDrift 14s ease-in-out infinite alternate;
+  }
+  .mvp-orb__wash i:nth-child(1) { background: #e8a0a0; left: 5%;  top: 30%; }
+  .mvp-orb__wash i:nth-child(2) { background: #f0d890; left: 10%; top: 60%; animation-delay: -5s; }
+  .mvp-orb__wash i:nth-child(3) { background: #a8c8e0; left: 60%; top: 55%; animation-delay: -9s; }
+  .mvp-orb__wash i:nth-child(4) { background: #f0b898; left: 45%; top: 5%;  animation-delay: -3s; }
+  @keyframes mvpDrift { to { transform: translate(18%, -14%) scale(1.15); } }
 
-	  /* the three circles; multiply makes overlaps blend into new colours */
-	  .mvp-orb__dot {
-		position: absolute; border-radius: 50%;
-		transform: translate(-50%, -50%);
-		filter: blur(1.2px);
-		mix-blend-mode: multiply;
-		will-change: left, top;
-	  }
-	  .mvp-orb__dot.blue  { width: 30%; height: 30%; background: #5b93b5; }
-	  .mvp-orb__dot.pink  { width: 22%; height: 22%; background: #c0506f; }
-	  .mvp-orb__dot.green { width: 36%; height: 36%; background: #6fb08f; }
+  /* the three circles; multiply makes overlaps blend into new colours */
+  .mvp-orb__dot {
+    position: absolute; border-radius: 50%;
+    transform: translate(-50%, -50%);
+    filter: blur(1.2px);
+    mix-blend-mode: multiply;
+    will-change: left, top;
+  }
+  .mvp-orb__dot.blue  { width: 30%; height: 30%; background: #5b93b5; }
+  .mvp-orb__dot.pink  { width: 22%; height: 22%; background: #c0506f; }
+  .mvp-orb__dot.green { width: 36%; height: 36%; background: #6fb08f; }
 
-	  /* ripple when the circles fully connect (bottom of page) */
-	  .mvp-orb__ring {
-		position: absolute; inset: 0; border-radius: 22%;
-		border: 2px solid rgba(255,255,255,.9); opacity: 0; pointer-events: none;
-	  }
-	  .mvp-orb.joined .mvp-orb__ring { animation: mvpRing 1.1s ease-out; }
-	  @keyframes mvpRing {
-		from { opacity: .9; transform: scale(1); }
-		to   { opacity: 0;  transform: scale(1.7); }
-	  }
-	  @media (max-width: 600px) { .mvp-orb { width: 72px; height: 72px; right: 12px; bottom: 12px; } }
-	  @media (prefers-reduced-motion: reduce) { .mvp-orb__wash i { animation: none; } }	
+  /* ripple when the circles fully connect (bottom of page) */
+  .mvp-orb__ring {
+    position: absolute; inset: 0; border-radius: 22%;
+    border: 2px solid rgba(255,255,255,.9); opacity: 0; pointer-events: none;
+  }
+  .mvp-orb.joined .mvp-orb__ring { animation: mvpRing 1.1s ease-out; }
+  @keyframes mvpRing {
+    from { opacity: .9; transform: scale(1); }
+    to   { opacity: 0;  transform: scale(1.7); }
+  }
+  @media (max-width: 600px) { .mvp-orb { width: 72px; height: 72px; right: 12px; bottom: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .mvp-orb__wash i { animation: none; } }
 
 	</style>	
 	</head>	
@@ -1364,7 +1364,10 @@
   var orb = document.querySelector('.mvp-orb');
   if (!orb) return;
   var dots = Array.prototype.slice.call(orb.querySelectorAll('.mvp-orb__dot'));
+  // If the visitor's system asks for reduced motion, skip the idle drifting/pulse
+  // but keep the scroll-driven movement (it only moves when they scroll).
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var idle = reduce ? 0 : 1;
 
   // Start positions (% of the logo), matching your original logo layout
   var start = [ {x: 26, y: 20}, {x: 81, y: 30}, {x: 38, y: 79} ]; // blue, pink, green
@@ -1387,21 +1390,17 @@
 
   function draw(p, t) {
     var e = p * p * (3 - 2 * p);                       // smooth easing
-    var spin = p * TURNS * Math.PI * 2 + t * 0.0003;   // scroll twirl + slow idle drift
+    var spin = p * TURNS * Math.PI * 2 + t * 0.0003 * idle;   // scroll twirl + slow idle drift
     for (var i = 0; i < 3; i++) {
-      var wobble = Math.sin(t * 0.0011 + i * 2.1) * 1.6 * (1 - e);
+      var wobble = Math.sin(t * 0.0011 + i * 2.1) * 1.6 * (1 - e) * idle;
       var r = polar[i].r + (JOIN_RADIUS - polar[i].r) * e + wobble;
       var a = polar[i].a + spin;
       dots[i].style.left = (C + r * Math.cos(a)) + '%';
       dots[i].style.top  = (C + r * Math.sin(a)) + '%';
     }
-    if (p > 0.97 && !joined) { joined = true; orb.classList.remove('joined'); void orb.offsetWidth; orb.classList.add('joined'); }
+    if (p > 0.97 && !joined) {
+      if (reduce) { joined = true; return; } joined = true; orb.classList.remove('joined'); void orb.offsetWidth; orb.classList.add('joined'); }
     if (p < 0.9 && joined)   { joined = false; orb.classList.remove('joined'); }
-  }
-
-  if (reduce) {                       // static logo for people who prefer no motion
-    draw(0, 0);
-    return;
   }
 
   function loop(t) {
