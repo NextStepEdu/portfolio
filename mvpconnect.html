@@ -582,11 +582,19 @@
     display: block; cursor: pointer;
     -webkit-tap-highlight-color: transparent;
   }
+  .mvp-orb::before {
+    content: ""; position: absolute; inset: 0;
+    border-radius: 22%;
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  }
   .mvp-orb__face {
     position: absolute; inset: 0; overflow: hidden;
     border-radius: 22%;
+    -webkit-clip-path: inset(0 round 22%);
+    clip-path: inset(0 round 22%);
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
     background: #e9eaec;
-    box-shadow: 0 6px 20px rgba(0,0,0,.35);
     isolation: isolate;
   }
   /* soft colour wash behind the circles */
