@@ -1412,6 +1412,24 @@
 })();
 </script>
 
+const io = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 120);
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.2 });
+
+document.querySelectorAll('.tiles article').forEach(t => {
+  io.observe(t);
+  t.addEventListener('mousemove', ev => {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--gx', ((ev.clientX - r.left) / r.width * 100) + '%');
+    t.style.setProperty('--gy', ((ev.clientY - r.top) / r.height * 100) + '%');
+  });
+});
+
 	</body>
 
 </html>
